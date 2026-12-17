@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <span class="brand">University System</span>
+
+  <div class="links" *ngIf="authService.isLoggedIn()">
+    <a routerLink="/programs" routerLinkActive="active">Programs</a>
+    <a routerLink="/courses" routerLinkActive="active">Courses</a>
+    <a routerLink="/students" routerLinkActive="active">Students</a>
+    <a routerLink="/study-plan" routerLinkActive="active" *ngIf="authService.isAdmin()">Study Plan</a>
+  </div>
+
+  <div class="user" *ngIf="authService.isLoggedIn()">
+    <span>{{ authService.getUsername() }} ({{ authService.getRole() }})</span>
+    <button class="btn-light" (click)="authService.logout()">Logout</button>
+  </div>
+</nav>

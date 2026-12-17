@@ -1,0 +1,20 @@
+<div class="card narrow">
+  <h1>Login</h1>
+
+  <p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <form (ngSubmit)="login()" #loginForm="ngForm">
+    <label for="username">Username</label>
+    <input id="username" name="username" [(ngModel)]="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" [(ngModel)]="password" required>
+
+    <button type="submit" [disabled]="loginForm.invalid || loading">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  <p class="hint">No account? <a routerLink="/register">Register</a></p>
+  <p class="hint">Demo: admin / admin123 or user / user123</p>
+</div>

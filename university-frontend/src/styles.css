@@ -1,0 +1,64 @@
+/* Global styles (kept simple on purpose) */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+h1 { font-size: 24px; color: #1f3a5f; margin: 0 0 16px; }
+h2 { font-size: 18px; color: #1f3a5f; margin: 0 0 12px; }
+a { color: #1f5fbf; }
+
+/* navbar */
+.navbar {
+  display: flex; align-items: center; gap: 24px;
+  background: #1f3a5f; color: #fff; padding: 12px 24px;
+}
+.navbar .brand { font-weight: bold; font-size: 18px; }
+.navbar .links { display: flex; gap: 16px; flex: 1; }
+.navbar a { color: #cfd9e6; text-decoration: none; padding: 4px 2px; }
+.navbar a.active, .navbar a:hover { color: #fff; border-bottom: 2px solid #fff; }
+.navbar .user { display: flex; align-items: center; gap: 12px; font-size: 14px; margin-left: auto; }
+
+/* cards and forms */
+.card { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 16px; margin: 16px 0; }
+.card.narrow { max-width: 380px; margin: 40px auto; }
+
+label { display: block; margin: 10px 0 4px; font-size: 14px; font-weight: bold; }
+input, select {
+  width: 100%; padding: 8px; font-size: 14px;
+  border: 1px solid #b9c4d0; border-radius: 4px; background: #fff;
+}
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: #c0392b; }
+.row { display: flex; gap: 12px; }
+.row > div { flex: 1; }
+
+button {
+  margin-top: 14px; padding: 9px 18px; font-size: 14px; cursor: pointer;
+  background: #1f5fbf; color: #fff; border: none; border-radius: 4px;
+}
+button:hover:not(:disabled) { background: #174a96; }
+button:disabled { background: #9aa9bb; cursor: not-allowed; }
+button.btn-light { margin: 0; padding: 5px 12px; background: #fff; color: #1f3a5f; }
+
+/* table */
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e6ebf1; font-size: 14px; }
+th { background: #eef2f7; color: #1f3a5f; }
+
+/* messages */
+.alert { padding: 10px 12px; border-radius: 4px; font-size: 14px; }
+.alert.error { background: #fdecea; color: #a02a1f; border: 1px solid #f3c1bb; }
+.alert.success { background: #e8f6ec; color: #1e6b36; border: 1px solid #b9e2c6; }
+.hint { color: #667; font-size: 13px; }
+
+/* edit / delete buttons inside tables */
+button.btn-edit   { margin: 0 6px 0 0; padding: 5px 12px; background: #b9770e; }
+button.btn-edit:hover:not(:disabled)   { background: #96600b; }
+button.btn-danger { margin: 0; padding: 5px 12px; background: #c0392b; }
+button.btn-danger:hover:not(:disabled) { background: #9e2d22; }

@@ -1,0 +1,72 @@
+<h1>Students</h1>
+
+<p *ngIf="loading">Loading students...</p>
+<p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="alert success" *ngIf="successMessage">{{ successMessage }}</p>
+
+<table *ngIf="!loading && students.length > 0">
+  <thead>
+    <tr>
+      <th>University ID</th>
+      <th>Name</th>
+      <th>Program</th>
+      <th>Year</th>
+      <th>Semester</th>
+      <th></th>
+      <th *ngIf="authService.isAdmin()"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let student of students">
+      <td>{{ student.universityId }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.program.name }}</td>
+      <td>{{ student.currentYear }}</td>
+      <td>{{ student.currentSemester }}</td>
+      <td><a [routerLink]="['/students', student.id, 'courses']">View courses</a></td>
+      <td *ngIf="authService.isAdmin()">
+        <button class="btn-edit" (click)="startEdit(student)">Edit</button>
+        <button class="btn-danger" (click)="deleteStudent(student)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="!loading && students.length === 0 && !errorMessage">No students yet.</p>
+
+<div class="card" *ngIf="authService.isAdmin()">
+  <h2>{{ editingId === null ? 'Add a student' : 'Edit student' }}</h2>
+  <form (ngSubmit)="saveStudent()" #studentForm="ngForm">
+    <label for="universityId">University ID</label>
+    <input id="universityId" name="universityId" [(ngModel)]="newUniversityId" required placeholder="2026001">
+
+    <label for="name">Name</label>
+    <input id="name" name="name" [(ngModel)]="newName" required>
+
+    <label for="program">Program</label>
+    <select id="program" name="program" [(ngModel)]="selectedProgramId" required>
+      <option [ngValue]="null" disabled>Choose a program</option>
+      <option *ngFor="let program of programs" [ngValue]="program.id">{{ program.name }}</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="year">Year</label>
+        <select id="year" name="year" [(ngModel)]="newYear">
+          <option *ngFor="let y of years" [ngValue]="y">{{ y }}</option>
+        </select>
+      </div>
+      <div>
+      <label for="semester">Semester</label>
+        <select id="semester" name="semester" [(ngModel)]="newSemester">
+          <option *ngFor="let t of semesters" [ngValue]="t">{{ t }}</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="studentForm.invalid">
+      {{ editingId === null ? 'Add student' : 'Save changes' }}
+    </button>
+    <button type="button" class="btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+<p class="hint" *ngIf="!authService.isAdmin()">Only an ADMIN can add students.</p>

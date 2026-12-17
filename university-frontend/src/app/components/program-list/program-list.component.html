@@ -1,0 +1,41 @@
+<h1>Programs</h1>
+
+<p *ngIf="loading">Loading programs...</p>
+<p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="alert success" *ngIf="successMessage">{{ successMessage }}</p>
+
+<table *ngIf="!loading && programs.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th *ngIf="authService.isAdmin()"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let program of programs; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ program.name }}</td>
+      <td *ngIf="authService.isAdmin()">
+        <button class="btn-edit" (click)="startEdit(program)">Edit</button>
+        <button class="btn-danger" (click)="deleteProgram(program)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="!loading && programs.length === 0 && !errorMessage">No programs yet.</p>
+
+<div class="card" *ngIf="authService.isAdmin()">
+  <h2>{{ editingId === null ? 'Add a program' : 'Edit program' }}</h2>
+  <form (ngSubmit)="saveProgram()" #programForm="ngForm">
+    <label for="name">Name</label>
+    <input id="name" name="name" [(ngModel)]="newName" required placeholder="Computer Science">
+
+    <button type="submit" [disabled]="programForm.invalid">
+      {{ editingId === null ? 'Add program' : 'Save changes' }}
+    </button>
+    <button type="button" class="btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+<p class="hint" *ngIf="!authService.isAdmin()">Only an ADMIN can add programs.</p>
+

@@ -1,0 +1,51 @@
+<h1>Courses</h1>
+
+<p *ngIf="loading">Loading courses...</p>
+<p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="alert success" *ngIf="successMessage">{{ successMessage }}</p>
+
+<table *ngIf="!loading && courses.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Code</th>
+      <th>Name</th>
+      <th>Credit hours</th>
+      <th *ngIf="authService.isAdmin()"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let course of courses; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ course.name }}</td>
+      <td>{{ course.code }}</td>
+      <td>{{ course.creditHours }}</td>
+      <td *ngIf="authService.isAdmin()">
+        <button class="btn-edit" (click)="startEdit(course)">Edit</button>
+        <button class="btn-danger" (click)="deleteCourse(course)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="!loading && courses.length === 0 && !errorMessage">No courses yet.</p>
+
+<div class="card" *ngIf="authService.isAdmin()">
+  <h2>{{ editingId === null ? 'Add a course' : 'Edit course' }}</h2>
+  <form (ngSubmit)="saveCourse()" #courseForm="ngForm">
+    <label for="code">Code</label>
+    <input id="code" name="code" [(ngModel)]="newCode" required placeholder="CS101">
+
+    <label for="name">Name</label>
+    <input id="name" name="name" [(ngModel)]="newName" required placeholder="Intro to Programming">
+
+    <label for="creditHours">Credit hours</label>
+    <input id="creditHours" name="creditHours" type="number" min="1" max="6" [(ngModel)]="newCreditHours" required>
+
+    <button type="submit" [disabled]="courseForm.invalid">
+      {{ editingId === null ? 'Add course' : 'Save changes' }}
+    </button>
+    <button type="button" class="btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+<p class="hint" *ngIf="!authService.isAdmin()">Only an ADMIN can add courses.</p>
+

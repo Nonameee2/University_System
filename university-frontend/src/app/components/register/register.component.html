@@ -1,0 +1,20 @@
+<div class="card narrow">
+  <h1>Register</h1>
+
+  <p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="alert success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <form (ngSubmit)="register()" #registerForm="ngForm">
+    <label for="username">Username</label>
+    <input id="username" name="username" [(ngModel)]="username" required minlength="3">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" [(ngModel)]="password" required minlength="4">
+
+    <button type="submit" [disabled]="registerForm.invalid || loading">
+      {{ loading ? 'Please wait...' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="hint">New accounts get the USER role (read only). <a routerLink="/login">Back to login</a></p>
+</div>

@@ -1,0 +1,75 @@
+<h1>Study plan</h1>
+<p class="hint">
+  A study plan says which courses belong to a program in a given year and semester.
+  Add one course at a time (for example the 6 courses of Year 1, Semester 1).
+</p>
+
+<p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="alert success" *ngIf="successMessage">{{ successMessage }}</p>
+
+<table *ngIf="plans.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Program</th>
+      <th>Year</th>
+      <th>Semester</th>
+      <th>Course</th>
+      <th *ngIf="authService.isAdmin()"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let plan of plans">
+      <td>{{ plan.id }}</td>
+      <td>{{ plan.program?.name }}</td>
+      <td>{{ plan.yearNumber }}</td>
+      <td>{{ plan.semesterNumber }}</td>
+      <td>{{ plan.course?.name }}</td>
+      <td *ngIf="authService.isAdmin()">
+        <button type="button" class="btn-edit" (click)="startEdit(plan)">Edit</button>
+        <button type="button" class="btn-danger" (click)="deletePlan(plan)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="plans.length === 0 && !errorMessage">No study plan entries yet.</p>
+
+<div class="card" id="plan-form" *ngIf="authService.isAdmin()">
+  <h2>{{ editingId === null ? 'Add a course to the plan' : 'Edit study plan entry' }}</h2>
+  <form (ngSubmit)="savePlan()" #planForm="ngForm">
+    <label for="program">Program</label>
+    <select id="program" name="program" [(ngModel)]="selectedProgramId" required>
+      <option [ngValue]="null" disabled>Choose a program</option>
+      <option *ngFor="let program of programs" [ngValue]="program.id">{{ program.name }}</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="year">Year</label>
+        <select id="year" name="year" [(ngModel)]="year">
+          <option *ngFor="let y of years" [ngValue]="y">{{ y }}</option>
+        </select>
+      </div>
+      <div>
+        <label for="semester">Semester</label>
+        <select id="semester" name="semester" [(ngModel)]="semester">
+          <option *ngFor="let t of semesters" [ngValue]="t">{{ t }}</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="course">Course</label>
+    <select id="course" name="course" [(ngModel)]="selectedCourseId" required>
+      <option [ngValue]="null" disabled>Choose a course</option>
+      <option *ngFor="let course of courses" [ngValue]="course.id">
+        {{ course.code }} - {{ course.name }}
+      </option>
+    </select>
+
+    <button type="submit" [disabled]="planForm.invalid">
+      {{ editingId === null ? 'Add to plan' : 'Save changes' }}
+    </button>
+    <button type="button" class="btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+<p class="hint" *ngIf="!authService.isAdmin()">Only an ADMIN can change the study plan.</p>

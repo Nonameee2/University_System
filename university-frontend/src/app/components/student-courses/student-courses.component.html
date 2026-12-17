@@ -1,0 +1,31 @@
+<a routerLink="/students">&larr; Back to students</a>
+
+<h1>Courses of the student</h1>
+
+<p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="card" *ngIf="student">
+  <strong>{{ student.name }}</strong> ({{ student.universityId }})<br>
+  Program: {{ student.program.name }} &middot; Year {{ student.currentYear }}, Semester {{ student.currentSemester }}
+</div>
+
+<p *ngIf="loading">Loading courses...</p>
+
+<table *ngIf="!loading && courses.length > 0">
+  <thead>
+    <tr><th>Code</th><th>Name</th><th>Credit hours</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let course of courses">
+      <td>{{ course.code }}</td>
+      <td>{{ course.name }}</td>
+      <td>{{ course.creditHours }}</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2"><strong>Total</strong></td><td><strong>{{ totalCredits }}</strong></td></tr>
+  </tfoot>
+</table>
+<p *ngIf="!loading && courses.length === 0 && !errorMessage">
+  No courses in the study plan for this program, year and term yet.
+</p>
